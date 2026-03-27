@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compra Exitosa</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* LOADING */
+#loading {
+    font-size: 60px;
+    animation: girar 1s linear infinite;
+}
+
+/* ANIMACIÓN */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* CONTENIDO FINAL */
+#contenido {
+    display: none;
+    text-align: center;
+}
+
+/* TEXTO GRAFITI */
+.graffiti {
+    font-size: 50px;
+    font-family: Impact, sans-serif;
+    text-shadow:
+        3px 3px 0 #ff00ff,
+        6px 6px 0 #00ffff,
+        9px 9px 0 #ff0000;
+    margin-bottom: 30px;
+}
+
+/* BOTÓN */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">🎨</div>
+
+<!-- CONTENIDO FINAL -->
+<div id="contenido">
+    <div class="graffiti">
+        ✅ Compra exitosa <br>
+        feliz día del diseñador 🎨
+    </div>
+
+    <button onclick="volver()">⬅ Volver a la tienda</button>
+</div>
+
+<script>
+// MOSTRAR RESULTADO DESPUÉS DE 3 SEGUNDOS
+setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("contenido").style.display = "block";
+}, 3000);
+
+// VOLVER
+function volver() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
